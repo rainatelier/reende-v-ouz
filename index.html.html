@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reen Dev | Summer Rain F. De Ocampo</title>
+<meta name="claude:search" content="A personal developer portfolio for an IT student and aspiring full-stack developer. It opens with an animated raindrop intro, then shows an interactive rain scene, skills that expand when tapped, a featured disaster-recovery web project in a pop-up, a flippable certification card, and a working mini terminal, and a contact section with a copy-email button. Elegant serif headings on a rainy night palette with a warm sun accent; works as a resume website or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f7;--ink:#14202e;--soft:#4d5d6e;--rain:#2f6f9c;--sun:#b8860b;--line:#c9d6e1;--card:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1823;--ink:#e9eff5;--soft:#9fb0c1;--rain:#7fb4d9;--sun:#f2c14e;--line:#243446;--card:#162231;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1823;--ink:#e9eff5;--soft:#9fb0c1;--rain:#7fb4d9;--sun:#f2c14e;--line:#243446;--card:#162231;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Times New Roman",Times,serif;-webkit-font-smoothing:antialiased}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.8rem clamp(1.2rem,5vw,2rem);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+nav .logo{font:italic 1.5rem "Instrument Serif",serif;color:var(--ink);text-decoration:none}nav .logo span{color:var(--sun)}
+nav ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0;font-size:.92rem;font-weight:500}
+nav ul a{color:var(--soft);text-decoration:none;transition:color .2s}nav ul a:hover{color:var(--ink)}
+@media(max-width:640px){nav ul li:not(:last-child){display:none}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--sun);z-index:30}
+.toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:.7rem 1.3rem;border-radius:3rem;font-weight:600;transition:transform .4s;z-index:40}.toast.show{transform:translate(-50%,0)}
+.rdv{font:italic clamp(1.2rem,2.5vw,1.4rem) "Instrument Serif",serif;color:var(--soft)}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1;margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#intro.done{opacity:0;visibility:hidden}
+.drop{width:14px;height:20px;background:var(--rain);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fall .9s cubic-bezier(.5,0,1,1) forwards}
+.ring{position:absolute;width:10px;height:4px;border:2px solid var(--sun);border-radius:50%;opacity:0;animation:ring 1s .85s ease-out forwards}
+.iname{position:absolute;font:italic 400 clamp(2.5rem,9vw,5rem) "Instrument Serif",serif;opacity:0;animation:up .8s 1.3s forwards}
+@keyframes fall{from{transform:translateY(-45vh)}to{transform:translateY(0);opacity:0}}
+@keyframes ring{0%{opacity:1}100%{transform:scale(30);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero{position:relative;min-height:92vh;display:grid;align-items:end;padding:2rem clamp(1.2rem,6vw,5rem) 4.5rem;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hero-in{position:relative;max-width:50rem;pointer-events:none}
+.hero h1{font-size:clamp(4rem,15vw,10rem);letter-spacing:-.02em}
+.hero h1 em{color:var(--sun)}
+.hero p{font-size:1.15rem;color:var(--soft);max-width:34rem;margin:1rem 0 0}
+.hint{font-size:.85rem;margin-top:1.4rem}
+.cta{pointer-events:auto;display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{position:relative;overflow:hidden;padding:.75rem 1.4rem;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:600;border-radius:3rem;background:none;font-family:inherit;font-size:1rem;cursor:pointer;transition:color .3s;z-index:0}
+.btn::before{content:"";position:absolute;inset:0;background:var(--sun);transform:translateY(101%);transition:transform .35s cubic-bezier(.6,0,.2,1);z-index:-1}
+.btn:hover::before{transform:none}.btn:hover{color:#14202e;border-color:var(--sun)}
+.btn.main{background:var(--ink);color:var(--bg)}
+main{max-width:64rem;margin:0 auto;padding:0 clamp(1.2rem,5vw,2rem)}
+section{padding:5rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2.6rem,7vw,4.2rem);margin-bottom:2rem}
+h2 em{color:var(--rain)}
+.about{display:grid;gap:2.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.about p{margin:0 0 1rem}
+.flip{perspective:900px;cursor:pointer;height:12rem;background:none;border:0;padding:0;width:100%;font:inherit;color:inherit;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:1.2rem;padding:1.4rem;background:var(--card);display:flex;flex-direction:column;justify-content:space-between}
+.face.back{transform:rotateY(180deg);border-color:var(--sun)}
+.face b{font:400 1.7rem/1.1 "Instrument Serif",serif}.face small{color:var(--soft)}
+.proj{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:1.6rem;padding:clamp(1.6rem,5vw,3rem);cursor:pointer;transition:transform .4s,border-color .4s,box-shadow .4s}
+.proj:hover{transform:translateY(-6px);border-color:var(--rain);box-shadow:0 24px 50px -24px var(--rain)}
+.proj h3{font-size:clamp(2.4rem,7vw,4rem)}
+.role{color:var(--sun);font-weight:600;margin:.6rem 0 1rem}
+.more{font-weight:600;color:var(--rain)}
+dialog{max-width:36rem;width:calc(100% - 2rem);border:1px solid var(--line);border-radius:1.4rem;background:var(--card);color:var(--ink);padding:2rem}
+dialog::backdrop{background:rgba(8,14,22,.6);backdrop-filter:blur(4px)}
+dialog h3{font-size:2.4rem;margin-bottom:1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.tabs button{font:inherit;font-weight:600;padding:.55rem 1.1rem;border-radius:3rem;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--rain);border-color:var(--rain);color:var(--bg)}
+.skills{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.sk{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.2rem;cursor:pointer;transition:border-color .3s,transform .3s}
+.sk:hover{border-color:var(--sun);transform:translateY(-3px)}
+.sk span{display:block;font-weight:600}
+.sk p{margin:0;max-height:0;overflow:hidden;color:var(--soft);font-size:.92rem;transition:max-height .4s,margin .4s}
+.sk[aria-expanded="true"] p{max-height:8rem;margin-top:.5rem}
+.term{background:#0b121a;color:#cfe3f2;border-radius:1.2rem;font:15px/1.6 "IBM Plex Mono",monospace;padding:1.3rem;overflow-x:auto;border:1px solid #243446}
+#out{min-height:9rem;white-space:pre-wrap}.term .p{color:#f2c14e}
+.term input{background:none;border:0;color:inherit;font:inherit;width:65%;outline:none}
+footer{text-align:center;padding:3rem 1rem;color:var(--soft);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div class="drop"></div><div class="ring"></div><div class="iname">Reen Dev</div></div>
+<div id="bar"></div>
+<nav><a class="logo" href="#">Reen<span>.</span>dev</a><ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<header class="hero">
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="hero-in">
+<h1>Reen <em>Dev</em></h1>
+<p>Hi, I’m Reen. I’m an IT student who builds web applications from front to back, and who knows her way around the hardware they run on. I like turning good ideas into things people can actually use. ☁️</p>
+<div class="cta"><a class="btn main" href="#work">See my work</a><a class="btn" href="#terminal">Try the terminal</a></div>
+<p class="hint" style="color:var(--soft)">Tap the rain.</p>
+</div>
+</header>
+<main>
+<section id="about"><h2>A little <em>about</em> me</h2>
+<div class="about">
+<div><p>Hi! I’m Summer Rain, or Reen. I’m a third-year BS Information Technology student at Batangas State University – The National Engineering University, Alangilan Campus.</p>
+<p>I build web applications on both the frontend and the backend. My TESDA training gave me something many developers skip: hands-on experience with hardware, OS setup, troubleshooting, and networking.</p></div>
+<div style="display:grid;gap:1rem">
+<button class="flip" aria-label="Flip education card"><div class="flip-in"><div class="face"><small>Education</small><b>BS Information Technology</b><small>Tap to flip</small></div><div class="face back"><small>Where</small><b>Batangas State University, Alangilan</b><small>Third year</small></div></div></button>
+<button class="flip" aria-label="Flip certification card"><div class="flip-in"><div class="face"><small>Certification</small><b>Computer Systems Servicing NC II</b><small>Tap to flip</small></div><div class="face back"><small>Issued through</small><b>TESDA · MC Tech Training and Assessment Center</b><small>Batangas City</small></div></div></button>
+</div></div></section>
+
+<section id="work"><h2>Featured <em>work</em></h2>
+<button class="proj" id="openProj"><h3>Second Wave</h3><p class="role">Full-stack developer</p>
+<p>A post-disaster community recovery and resource coordination system.</p><span class="more">Read the case study</span></button>
+<dialog id="dlg"><h3>Second Wave</h3><p class="role">Full-stack developer</p>
+<p>Second Wave supports communities after a disaster by coordinating recovery resources and managing assistance in one web system.</p>
+<p>I worked on both the frontend and the backend, building features end to end and shaping how residents and coordinators use the system.</p>
+<div class="cta"><a class="btn main" href="https://github.com/RainAtelier" target="_blank" rel="noopener">View on GitHub</a><button class="btn" id="closeProj">Close</button></div></dialog></section>
+
+<section id="skills"><h2>What I <em>do</em></h2>
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-k="dev">Development</button><button role="tab" aria-selected="false" data-k="css">Systems servicing</button></div>
+<div class="skills" id="sk"></div></section>
+
+<section id="terminal"><h2>Ask my <em>terminal</em></h2>
+<div class="term" onclick="cmd.focus()"><div id="out">Welcome to reen@dev. Type <span class="p">help</span> to start.
+</div><label><span class="p">reen@dev:~$</span> <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Terminal command"></label></div></section>
+
+<section id="contact"><h2>Let’s have a <em>reende(v)ouz</em></h2>
+<p class="rdv">ren·dez·vous, with a dev twist: a meeting place for good ideas.</p>
+<p>Open to part-time and remote roles in web development and IT support. Send a message and let’s plan what to build.</p>
+<div class="cta"><a class="btn main" href="mailto:reendevouz@gmail.com">Email me</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://github.com/RainAtelier" target="_blank" rel="noopener">GitHub</a></div></section>
+</main>
+<footer><div class="fname">Reen</div><a href="mailto:reendevouz@gmail.com">reendevouz@gmail.com</a></footer>
+<style>.fname{font:400 clamp(4rem,16vw,9rem)/1 "Instrument Serif",Georgia,serif;color:var(--ink);letter-spacing:-.02em;margin-bottom:.6rem}footer a{color:var(--soft);text-decoration:none;transition:color .2s}footer a:hover{color:var(--sun)}</style>
+<div class="toast" id="toast" role="status">Email copied</div>
+<script>
+setTimeout(()=>intro.classList.add('done'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:2600);
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+copy.onclick=async()=>{try{await navigator.clipboard.writeText('reendevouz@gmail.com');toast.textContent='Email copied'}catch(e){toast.textContent='reendevouz@gmail.com'}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)};
+addEventListener('scroll',()=>{bar.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'},{passive:true});
+openProj.onclick=()=>dlg.showModal();closeProj.onclick=()=>dlg.close();
+const S={dev:[["Frontend development","Building responsive, usable interfaces people enjoy."],["Backend development","Server logic, data handling, and the parts users never see."],["Full-stack web development","Taking a feature from database to screen."],["Web application development","Systems that solve real problems, like Second Wave."]],
+css:[["Hardware servicing","Assembling, disassembling, and maintaining computer units."],["OS installation","Installing and setting up operating systems from scratch."],["Software configuration","Installing and configuring applications and drivers."],["Troubleshooting","Diagnosing and fixing hardware and software problems."],["Basic networking","Setting up and configuring small computer networks."]]};
+function show(k){sk.innerHTML=S[k].map(([t,d])=>`<button class="sk" aria-expanded="false"><span>${t}</span><p>${d}</p></button>`).join('');
+sk.querySelectorAll('.sk').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.k));show('dev');
+const C={help:"Commands: about, skills, project, cert, contact, reendevouz, clear",about:"Summer Rain F. De Ocampo (Reen). 3rd-year BSIT, BatStateU Alangilan.",
+skills:"Dev: "+S.dev.map(s=>s[0]).join(', ')+"\nSystems: "+S.css.map(s=>s[0]).join(', '),project:"Second Wave: post-disaster recovery & resource coordination. Role: full-stack.",
+cert:"Computer Systems Servicing NC II, TESDA (MC Tech, Batangas City)",contact:"Email: reendevouz@gmail.com\nGitHub: github.com/RainAtelier",reendevouz:"ren·dez·vous + dev = a meeting place for ideas. Say hi! 🌧️"};
+cmd.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=cmd.value.trim().toLowerCase();cmd.value='';if(v==='clear'){out.textContent='';return}
+const l=document.createElement('div');l.textContent='reen@dev:~$ '+v+'\n'+(C[v]||`Command not found: ${v}. Type help.`)+'\n';out.appendChild(l)});
+const cv=document.getElementById('rain'),x=cv.getContext('2d');let W,H,drops=[],rip=[];const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;drops=Array.from({length:Math.floor(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,v:4+Math.random()*6,l:10+Math.random()*16}))}
+size();addEventListener('resize',size);
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();for(let i=0;i<3;i++)rip.push({x:e.clientX-r.left,y:e.clientY-r.top,r:-i*14})});
+function frame(){x.clearRect(0,0,W,H);x.strokeStyle=css('--rain');x.globalAlpha=.35;x.lineWidth=1.2;
+drops.forEach(d=>{x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l);x.stroke();if(!still){d.y+=d.v;d.x-=.4;if(d.y>H){d.y=-d.l;d.x=Math.random()*W;if(Math.random()<.05)rip.push({x:d.x,y:H-10-Math.random()*60,r:0})}}});
+rip=rip.filter(p=>p.r<90);x.strokeStyle=css('--sun');rip.forEach(p=>{p.r+=1.6;if(p.r<=0)return;x.globalAlpha=(1-p.r/90)*.8;x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.35,0,0,7);x.stroke()});
+x.globalAlpha=1;requestAnimationFrame(frame)}frame();
+</script>
+</body>
+</html>
